@@ -9,7 +9,7 @@
 <style>
 :root{
   --bg:#060807; --card:#101511; --card2:#151c17; --line:rgba(255,255,255,.08);
-  --txt:#f2f7f3; --mut:#9db3a4; --acc:#00c853; --acc2:#00a651; --red:#ce1126; --gold:#f5c518;
+  --txt:#f2f7f3; --mut:#9db3a4; --acc:#00c853; --red:#ce1126; --gold:#f5c518;
 }
 *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
 body{margin:0; background:#101410; font-family:'Cairo',system-ui,Tahoma,sans-serif; color:var(--txt); display:flex; justify-content:center}
@@ -17,64 +17,60 @@ body{margin:0; background:#101410; font-family:'Cairo',system-ui,Tahoma,sans-ser
 @media(min-width:480px){ .phone{min-height:92dvh; margin:4dvh 0; border-radius:34px; border:1px solid var(--line); overflow:hidden} }
 .appbar{position:sticky; top:0; z-index:30; display:flex; align-items:center; gap:10px; padding:14px 16px 10px; background:linear-gradient(180deg, rgba(6,8,7,.97), rgba(6,8,7,.82)); backdrop-filter:blur(12px)}
 .appbar .mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--acc),#046a38);display:grid;place-items:center;font-size:17px}
-.appbar .name{font-weight:900; font-size:19px} .appbar .name b{color:var(--acc)} .appbar .name span{color:var(--red)}
+.appbar .name{font-weight:900; font-size:19px} .appbar .name b{color:var(--acc)}
 .appbar .demo{margin-inline-start:auto; font-size:10.5px; font-weight:800; color:#ffd76a; background:rgba(245,197,24,.13); border:1px solid rgba(245,197,24,.4); padding:4px 10px; border-radius:99px}
 .appbar .sic{font-size:19px; opacity:.85}
 main{flex:1; overflow-y:auto; padding-bottom:86px}
 .view{display:none} .view.on{display:block}
-/* hero */
-.hero{position:relative; height:300px; margin:6px 14px 4px; border-radius:20px; overflow:hidden; background:linear-gradient(140deg,#0d3b22,#07130b 60%); border:1px solid var(--line)}
-.hero .grad{position:absolute; inset:0; background:linear-gradient(180deg, transparent 30%, rgba(0,0,0,.88)), linear-gradient(15deg, rgba(0,200,83,.25), transparent 55%)}
-.hero .big{position:absolute; inset:0; display:grid; place-items:center; font-size:120px; opacity:.16}
+.hero{position:relative; height:300px; margin:6px 14px 4px; border-radius:20px; overflow:hidden; background:#0a1f13; border:1px solid var(--line)}
+.hero img.bg{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+.hero .grad{position:absolute; inset:0; background:linear-gradient(180deg, transparent 25%, rgba(0,0,0,.9)), linear-gradient(15deg, rgba(0,200,83,.22), transparent 55%)}
 .hero .info{position:absolute; bottom:0; inset-inline:0; padding:16px}
 .hero .tag{display:inline-block; background:var(--red); color:#fff; font-size:11px; font-weight:800; padding:3px 10px; border-radius:99px; margin-bottom:8px}
-.hero h2{margin:0 0 5px; font-size:24px; font-weight:900}
+.hero h2{margin:0 0 5px; font-size:24px; font-weight:900; text-shadow:0 2px 12px rgba(0,0,0,.7)}
 .hero .meta{color:#cfe6d6; font-size:12.5px; margin-bottom:12px}
 .btn{display:inline-flex; align-items:center; gap:7px; border:0; border-radius:99px; font-family:inherit; font-weight:800; font-size:14px; padding:10px 20px; cursor:pointer}
 .btn.play{background:var(--acc); color:#02130a}
-.btn.ghost{background:rgba(255,255,255,.14); color:#fff; margin-inline-start:8px}
+.btn.ghost{background:rgba(255,255,255,.16); color:#fff; margin-inline-start:8px}
 .dots{position:absolute; bottom:14px; inset-inline-end:16px; display:flex; gap:5px}
 .dots i{width:7px;height:7px;border-radius:99px;background:rgba(255,255,255,.35)} .dots i.on{width:20px;background:var(--acc)}
-/* rails */
 .rail{margin-top:20px}
 .rail h3{margin:0 16px 10px; font-size:17px; font-weight:900; display:flex; justify-content:space-between; align-items:center}
-.rail h3 small{color:var(--acc); font-size:12px; font-weight:700}
+.rail h3 small{color:var(--acc); font-size:12px; font-weight:700; cursor:pointer}
 .row{display:flex; gap:11px; overflow-x:auto; padding:2px 16px 8px; scrollbar-width:none}
 .row::-webkit-scrollbar{display:none}
 .pcard{flex:0 0 118px; cursor:pointer}
-.pcard .poster{height:172px; border-radius:13px; border:1px solid var(--line); display:grid; place-items:center; font-size:44px; position:relative; overflow:hidden}
-.pcard .poster .rt{position:absolute; top:7px; inset-inline-start:7px; background:rgba(0,0,0,.65); color:var(--gold); font-size:11px; font-weight:800; padding:2px 8px; border-radius:99px}
+.pcard .poster{height:172px; border-radius:13px; border:1px solid var(--line); position:relative; overflow:hidden; background:#12241a}
+.pcard .poster img{width:100%; height:100%; object-fit:cover; display:block}
+.pcard .poster .rt{position:absolute; top:7px; inset-inline-start:7px; background:rgba(0,0,0,.68); color:var(--gold); font-size:11px; font-weight:800; padding:2px 8px; border-radius:99px; z-index:2}
 .pcard .t{font-size:12.5px; font-weight:700; margin-top:7px; line-height:1.5; display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden}
 .pcard .y{font-size:11px; color:var(--mut)}
-.g1{background:linear-gradient(150deg,#123f27,#0a1f13)} .g2{background:linear-gradient(150deg,#3d0d16,#1c0710)}
-.g3{background:linear-gradient(150deg,#0d2a4a,#081426)} .g4{background:linear-gradient(150deg,#3a2c07,#1d1503)}
-.g5{background:linear-gradient(150deg,#2c1150,#150826)} .g6{background:linear-gradient(150deg,#0f3d3d,#082020)}
-/* chips + grids */
+.pgrid .pcard{flex:none}
+.pgrid .pcard .poster{height:158px}
+.sk{height:172px; border-radius:13px; background:linear-gradient(100deg,#101a13 40%,#1a2b20 50%,#101a13 60%); background-size:200% 100%; animation:sh 1.2s infinite}
+@keyframes sh{to{background-position:-200% 0}}
 .chips{display:flex; gap:8px; overflow-x:auto; padding:14px 16px 4px; scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:0 0 auto; border:1px solid var(--line); background:rgba(255,255,255,.05); color:var(--mut); padding:8px 16px; border-radius:99px; font-family:inherit; font-size:13.5px; font-weight:700; cursor:pointer}
 .chip.on{background:var(--acc); color:#02130a; border-color:transparent}
 .pgrid{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; padding:14px 16px}
-.pgrid .pcard .poster{height:158px}
 .srch{margin:14px 16px 0; background:rgba(255,255,255,.06); border:1px solid var(--line); border-radius:99px; padding:11px 18px; color:#fff; font-family:inherit; font-size:14px; width:calc(100% - 32px); outline:none}
-/* live */
 .lgrid{display:grid; grid-template-columns:repeat(3,1fr); gap:11px; padding:14px 16px}
 .chc{background:linear-gradient(170deg,var(--card2),var(--card)); border:1px solid var(--line); border-radius:14px; padding:15px 6px 11px; text-align:center; cursor:pointer}
 .chc .lg{width:50px;height:50px;margin:0 auto 8px;display:grid;place-items:center;font-size:25px;background:rgba(255,255,255,.06);border-radius:11px}
 .chc .n{font-size:11.5px; font-weight:700; line-height:1.5}
 .chc .lv{font-size:9.5px; color:#ff8089; font-weight:800; margin-top:2px}
-/* bottom nav */
 .tabbar{position:absolute; bottom:0; inset-inline:0; z-index:30; display:flex; background:rgba(7,10,8,.97); border-top:1px solid var(--line); padding:8px 6px calc(10px + env(safe-area-inset-bottom)); backdrop-filter:blur(14px)}
 .tabbar button{flex:1; background:none; border:0; color:var(--mut); font-family:inherit; font-size:11.5px; font-weight:700; display:flex; flex-direction:column; align-items:center; gap:3px; cursor:pointer; padding:4px 0}
 .tabbar button .ic{font-size:21px}
 .tabbar button.on{color:var(--acc)}
-/* detail */
 .sheet{position:absolute; inset:0; z-index:40; background:var(--bg); overflow-y:auto; display:none}
 .sheet.on{display:block}
 .sheet .back{position:absolute; top:14px; inset-inline-start:14px; z-index:5; background:rgba(0,0,0,.55); color:#fff; border:1px solid var(--line); width:38px; height:38px; border-radius:50%; font-size:16px; cursor:pointer}
-.sheet .bd{height:250px; position:relative; display:grid; place-items:center; font-size:110px}
+.sheet .bd{height:250px; position:relative; overflow:hidden; background:#0a1f13}
+.sheet .bd img{width:100%; height:100%; object-fit:cover}
 .sheet .bd::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, transparent 35%, var(--bg))}
-.sheet .body{padding:0 18px 90px; margin-top:-34px; position:relative}
+.sheet .body{padding:0 18px 90px; margin-top:-30px; position:relative}
 .sheet h2{margin:0 0 6px; font-size:23px; font-weight:900}
 .sheet .meta{color:var(--mut); font-size:13px; margin-bottom:12px}
 .sheet .desc{color:#d7e4da; font-size:14px; line-height:2; margin-bottom:18px}
@@ -100,16 +96,16 @@ main{flex:1; overflow-y:auto; padding-bottom:86px}
   </div>
 
   <main id="mainScroll">
-    <!-- HOME -->
     <section class="view on" id="v-home">
       <div class="hero">
-        <div class="big">🎬</div><div class="grad"></div>
+        <img class="bg" id="heroImg" alt="">
+        <div class="grad"></div>
         <div class="info">
           <span class="tag">🔥 الأكثر مشاهدة</span>
-          <h2 id="heroTitle">اسم فيلم مميز</h2>
-          <div class="meta">⭐ 8.7 &nbsp;•&nbsp; 2025 &nbsp;•&nbsp; أكشن / إثارة &nbsp;•&nbsp; ساعتان و10 دقائق</div>
+          <h2 id="heroTitle">دا يحمّل...</h2>
+          <div class="meta" id="heroMeta"></div>
           <button class="btn play" onclick="demo()">▶ شاهد الآن</button>
-          <button class="btn ghost" onclick="openDetail('فيلم')">ⓘ التفاصيل</button>
+          <button class="btn ghost" id="heroInfo">ⓘ التفاصيل</button>
         </div>
         <div class="dots"><i class="on"></i><i></i><i></i><i></i></div>
       </div>
@@ -117,22 +113,19 @@ main{flex:1; overflow-y:auto; padding-bottom:86px}
       <div class="rail"><h3>🎬 أفلام رائجة <small onclick="go('movies')">عرض الكل ‹</small></h3><div class="row" id="railMovies"></div></div>
       <div class="rail"><h3>📺 مسلسلات رائجة <small onclick="go('series')">عرض الكل ‹</small></h3><div class="row" id="railSeries"></div></div>
       <div class="rail"><h3>📡 باقات القنوات <small onclick="go('live')">كل القنوات ‹</small></h3><div class="row" id="railLive"></div></div>
-      <div class="note">هذه معاينة تصميم فقط — الأسماء والبوسترات أمثلة شكلية حتى تشوف الشكل النهائي. المحتوى الحقيقي (أفلام ومسلسلات وقنوات) ينضاف من المصادر اللي راح تطيني إياها.</div>
+      <div class="note">معاينة تصميم — البوسترات اللي تشوفها بوسترات أفلام ومسلسلات حقيقية من نفس تصنيفاتها (كوميدي إلها بوستر كوميدي، رعب إلها بوستر رعب...) حتى تشوف الشكل النهائي. محتوى التطبيق الحقيقي ينضاف من المصادر اللي راح تطيني إياها.</div>
     </section>
 
-    <!-- MOVIES -->
     <section class="view" id="v-movies">
       <div class="chips" id="movieChips"></div>
       <div class="pgrid" id="movieGrid"></div>
     </section>
 
-    <!-- SERIES -->
     <section class="view" id="v-series">
       <div class="chips" id="seriesChips"></div>
       <div class="pgrid" id="seriesGrid"></div>
     </section>
 
-    <!-- LIVE -->
     <section class="view" id="v-live">
       <input class="srch" placeholder="🔍 ابحث عن قناة...">
       <div class="chips" id="liveChips"></div>
@@ -140,14 +133,13 @@ main{flex:1; overflow-y:auto; padding-bottom:86px}
     </section>
   </main>
 
-  <!-- DETAIL SHEET -->
   <div class="sheet" id="sheet">
     <button class="back" onclick="closeDetail()">›</button>
-    <div class="bd g1" id="sheetBg">🎬</div>
+    <div class="bd"><img id="sheetImg" alt=""></div>
     <div class="body">
-      <h2 id="sheetTitle">اسم العمل</h2>
-      <div class="meta">⭐ 8.5 &nbsp;•&nbsp; 2025 &nbsp;•&nbsp; <span id="sheetKind">فيلم</span> &nbsp;•&nbsp; دراما</div>
-      <div class="desc">هنا تنكتب قصة العمل بشكل مختصر وجذاب — هذا النص مثال شكلي حتى تشوف شون راح تظهر صفحة التفاصيل بالتطبيق الحقيقي.</div>
+      <h2 id="sheetTitle">—</h2>
+      <div class="meta" id="sheetMeta">—</div>
+      <div class="desc" id="sheetDesc">—</div>
       <div id="epsBox">
         <h4>الحلقات — الموسم 1</h4>
         <div class="eps" id="epsGrid"></div>
@@ -174,52 +166,115 @@ main{flex:1; overflow-y:auto; padding-bottom:86px}
 
 <script>
 "use strict";
-function toast(m){ const t=document.getElementById("toast"); t.textContent=m; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),2200); }
+const KEY = "98ecc75305ca2ec4b3ccdc33fa4adc1f";
+const API = "https://api.themoviedb.org/3";
+const IMG = "https://image.tmdb.org/t/p/w500";
+const IMGB = "https://image.tmdb.org/t/p/w780";
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),2200); }
 function demo(){ toast("معاينة تصميم — التشغيل يشتغل بالتطبيق الحقيقي"); }
-const GENRES=["الكل","أكشن","دراما","كوميديا","رعب","خيال علمي","جريمة","رومانسي","مغامرات","أنمي"];
-const SAMPLE_M=[["فيلم أكشن","2025","8.7","🎬","g1"],["فيلم إثارة","2024","8.2","💥","g2"],["فيلم دراما","2025","9.0","🎭","g3"],["فيلم رعب","2024","7.8","👻","g4"],["فيلم مغامرات","2025","8.4","🧭","g5"],["فيلم جريمة","2023","8.9","🕵️","g6"],["فيلم كوميديا","2025","7.9","😂","g4"],["فيلم خيال علمي","2024","8.6","🚀","g3"],["فيلم حرب","2025","9.1","⚔️","g2"]];
-const SAMPLE_S=[["مسلسل دراما","2025","9.2","📺","g3"],["مسلسل أكشن","2024","8.8","🔥","g1"],["مسلسل جريمة","2025","9.0","🔍","g6"],["مسلسل تاريخي","2024","9.3","🏰","g4"],["مسلسل رعب","2025","8.1","🌙","g2"],["مسلسل كوميديا","2024","8.0","🎉","g5"],["مسلسل تشويق","2025","8.9","⏳","g2"],["مسلسل خيال","2024","8.7","🐉","g5"],["مسلسل اجتماعي","2025","8.5","👨‍👩‍👧","g3"]];
-const SAMPLE_C=[["قناة عراقية","🇮🇶"],["قناة رياضية","⚽"],["قناة أخبار","📰"],["قناة أفلام","🎬"],["قناة أطفال","🧸"],["قناة مسلسلات","📺"],["قناة دينية","🕌"],["قناة وثائقية","🌍"],["قناة منوعات","🎵"]];
-const PACKS=[["باقة رياضية","⚽","g1"],["باقة عراقية","🇮🇶","g2"],["باقة أفلام","🎬","g3"],["باقة أخبار","📰","g4"],["باقة أطفال","🧸","g5"],["باقة عامة","📡","g6"]];
-
-function pcard(item, kind){
-  return `<div class="pcard" onclick="openDetail('${kind}')">
-    <div class="poster ${item[4]}">${item[3]}<span class="rt">⭐ ${item[2]}</span></div>
-    <div class="t">${item[0]}</div><div class="y">${item[1]}</div></div>`;
+async function api(path){
+  const r = await fetch(API + path + (path.includes("?") ? "&" : "?") + "api_key=" + KEY + "&language=ar-SA");
+  return r.json();
 }
-document.getElementById("railMovies").innerHTML = SAMPLE_M.map(x=>pcard(x,"فيلم")).join("");
-document.getElementById("railSeries").innerHTML = SAMPLE_S.map(x=>pcard(x,"مسلسل")).join("");
-document.getElementById("movieGrid").innerHTML = SAMPLE_M.concat(SAMPLE_M.slice(0,3)).map(x=>pcard(x,"فيلم")).join("");
-document.getElementById("seriesGrid").innerHTML = SAMPLE_S.concat(SAMPLE_S.slice(0,3)).map(x=>pcard(x,"مسلسل")).join("");
-document.getElementById("railLive").innerHTML = PACKS.map(p=>`<div class="pcard" onclick="go('live')"><div class="poster ${p[2]}">${p[1]}</div><div class="t">${p[0]}</div><div class="y">بث مباشر</div></div>`).join("");
-document.getElementById("liveGrid").innerHTML = SAMPLE_C.concat(SAMPLE_C).map(c=>`<div class="chc" onclick="demo()"><div class="lg">${c[1]}</div><div class="n">${c[0]}</div><div class="lv">● LIVE</div></div>`).join("");
-function chips(el, list){ document.getElementById(el).innerHTML = list.map((g,i)=>`<button class="chip ${i===0?"on":""}">${g}</button>`).join(""); }
-chips("movieChips", GENRES); chips("seriesChips", GENRES);
-chips("liveChips", ["الكل","عراقية","رياضية","أخبار","أفلام","أطفال","دينية","وثائقية"]);
-document.querySelectorAll(".chips").forEach(row=>{
-  row.addEventListener("click", e=>{
-    if(e.target.classList.contains("chip")){
-      row.querySelectorAll(".chip").forEach(c=>c.classList.remove("on"));
-      e.target.classList.add("on");
-    }
+const store = {}; // id -> item
+function reg(it, kind){ it._kind = kind; store[it.id + "_" + kind] = it; return it; }
+function card(it){
+  const title = it.title || it.name || "";
+  const date = (it.release_date || it.first_air_date || "").slice(0,4);
+  const rt = it.vote_average ? it.vote_average.toFixed(1) : "";
+  return `<div class="pcard" onclick="openDetail(${it.id},'${it._kind}')">
+    <div class="poster">${it.poster_path ? `<img loading="lazy" src="${IMG}${it.poster_path}" alt="">` : ""}${rt ? `<span class="rt">⭐ ${rt}</span>` : ""}</div>
+    <div class="t">${esc(title)}</div><div class="y">${esc(date)}</div></div>`;
+}
+function skels(n){ return Array.from({length:n},()=>'<div class="pcard"><div class="sk"></div></div>').join(""); }
+
+const M_GENRES = [[0,"الكل"],[28,"أكشن"],[35,"كوميديا"],[18,"دراما"],[27,"رعب"],[80,"جريمة"],[878,"خيال علمي"],[53,"إثارة"],[12,"مغامرات"],[10749,"رومانسي"]];
+const S_GENRES = [[0,"الكل"],[10759,"أكشن ومغامرات"],[35,"كوميديا"],[18,"دراما"],[80,"جريمة"],[10765,"خيال وفانتازيا"],[9648,"تشويق وغموض"],[10751,"عائلي"]];
+const cache = {};
+async function loadGrid(kind, genreId, gridEl){
+  const ck = kind + "_" + genreId;
+  if(cache[ck]){ gridEl.innerHTML = cache[ck].map(card).join(""); return; }
+  gridEl.innerHTML = skels(9);
+  try{
+    const path = genreId
+      ? `/discover/${kind}?with_genres=${genreId}&sort_by=popularity.desc&page=1`
+      : `/trending/${kind}/week?page=1`;
+    const d = await api(path);
+    const items = (d.results||[]).filter(x=>x.poster_path).slice(0,18).map(x=>reg(x, kind));
+    cache[ck] = items;
+    gridEl.innerHTML = items.map(card).join("") || '<div style="color:var(--mut)">لا توجد نتائج</div>';
+  }catch(e){ gridEl.innerHTML = '<div style="color:var(--mut)">تعذر التحميل — تحقق من النت</div>'; }
+}
+function buildChips(el, genres, kind, gridEl){
+  el.innerHTML = genres.map(g=>`<button class="chip ${g[0]===0?"on":""}" data-g="${g[0]}">${g[1]}</button>`).join("");
+  el.querySelectorAll(".chip").forEach(b=> b.onclick = ()=>{
+    el.querySelectorAll(".chip").forEach(c=>c.classList.remove("on"));
+    b.classList.add("on");
+    loadGrid(kind, +b.dataset.g, gridEl);
   });
+}
+
+async function init(){
+  buildChips($("#movieChips"), M_GENRES, "movie", $("#movieGrid"));
+  buildChips($("#seriesChips"), S_GENRES, "tv", $("#seriesGrid"));
+  loadGrid("movie", 0, $("#movieGrid"));
+  loadGrid("tv", 0, $("#seriesGrid"));
+  $("#railMovies").innerHTML = skels(5);
+  $("#railSeries").innerHTML = skels(5);
+  try{
+    const tm = await api("/trending/movie/week?page=1");
+    const movies = (tm.results||[]).filter(x=>x.poster_path).map(x=>reg(x,"movie"));
+    $("#railMovies").innerHTML = movies.slice(0,12).map(card).join("");
+    const hero = movies.find(x=>x.backdrop_path) || movies[0];
+    if(hero){
+      $("#heroImg").src = IMGB + hero.backdrop_path;
+      $("#heroTitle").textContent = hero.title || "";
+      $("#heroMeta").textContent = `⭐ ${hero.vote_average ? hero.vote_average.toFixed(1) : ""} • ${(hero.release_date||"").slice(0,4)} • فيلم`;
+      $("#heroInfo").onclick = ()=>openDetail(hero.id, "movie");
+    }
+    const ts = await api("/trending/tv/week?page=1");
+    const series = (ts.results||[]).filter(x=>x.poster_path).map(x=>reg(x,"tv"));
+    $("#railSeries").innerHTML = series.slice(0,12).map(card).join("");
+  }catch(e){ $("#heroTitle").textContent = "تعذر تحميل المعاينة"; }
+}
+
+const PACKS=[["باقة رياضية","⚽"],["باقة عراقية","🇮🇶"],["باقة أفلام","🎬"],["باقة أخبار","📰"],["باقة أطفال","🧸"],["باقة عامة","📡"]];
+const SAMPLE_C=[["قناة عراقية","🇮🇶"],["قناة رياضية","⚽"],["قناة أخبار","📰"],["قناة أفلام","🎬"],["قناة أطفال","🧸"],["قناة مسلسلات","📺"],["قناة دينية","🕌"],["قناة وثائقية","🌍"],["قناة منوعات","🎵"]];
+$("#railLive").innerHTML = PACKS.map(p=>`<div class="pcard" onclick="go('live')"><div class="poster" style="display:grid;place-items:center;font-size:44px;background:#12241a">${p[1]}</div><div class="t">${p[0]}</div><div class="y">بث مباشر</div></div>`).join("");
+$("#liveGrid").innerHTML = SAMPLE_C.concat(SAMPLE_C).map(c=>`<div class="chc" onclick="demo()"><div class="lg">${c[1]}</div><div class="n">${c[0]}</div><div class="lv">● LIVE</div></div>`).join("");
+$("#liveChips").innerHTML = ["الكل","عراقية","رياضية","أخبار","أفلام","أطفال","دينية","وثائقية"].map((g,i)=>`<button class="chip ${i===0?"on":""}">${g}</button>`).join("");
+$("#liveChips").addEventListener("click", e=>{
+  if(e.target.classList.contains("chip")){
+    $("#liveChips").querySelectorAll(".chip").forEach(c=>c.classList.remove("on"));
+    e.target.classList.add("on");
+  }
 });
+
 function go(v){
   document.querySelectorAll(".view").forEach(x=>x.classList.remove("on"));
-  document.getElementById("v-"+v).classList.add("on");
+  $("#v-"+v).classList.add("on");
   document.querySelectorAll("#tabbar button").forEach(b=>b.classList.toggle("on", b.dataset.v===v));
-  document.getElementById("mainScroll").scrollTop = 0;
+  $("#mainScroll").scrollTop = 0;
 }
 document.querySelectorAll("#tabbar button").forEach(b=> b.onclick=()=>go(b.dataset.v));
-function openDetail(kind){
-  document.getElementById("sheetKind").textContent = kind;
-  document.getElementById("sheetTitle").textContent = kind==="فيلم" ? "اسم الفيلم" : "اسم المسلسل";
-  document.getElementById("sheetBg").textContent = kind==="فيلم" ? "🎬" : "📺";
-  document.getElementById("epsBox").style.display = kind==="مسلسل" ? "block" : "none";
-  document.getElementById("epsGrid").innerHTML = Array.from({length:10},(_,i)=>`<button class="${i===0?"on":""}">${i+1}</button>`).join("");
-  document.getElementById("sheet").classList.add("on");
+
+function openDetail(id, kind){
+  const it = store[id + "_" + kind];
+  if(!it) return;
+  $("#sheetTitle").textContent = it.title || it.name || "";
+  const date = (it.release_date || it.first_air_date || "").slice(0,4);
+  $("#sheetMeta").textContent = `⭐ ${it.vote_average ? it.vote_average.toFixed(1) : ""} • ${date} • ${kind==="movie" ? "فيلم" : "مسلسل"}`;
+  $("#sheetDesc").textContent = it.overview || "لا توجد قصة متاحة لهذا العمل بالمعاينة.";
+  $("#sheetImg").src = it.backdrop_path ? IMGB + it.backdrop_path : (it.poster_path ? IMG + it.poster_path : "");
+  $("#epsBox").style.display = kind==="tv" ? "block" : "none";
+  $("#epsGrid").innerHTML = Array.from({length:10},(_,i)=>`<button class="${i===0?"on":""}">${i+1}</button>`).join("");
+  $("#sheet").classList.add("on");
 }
-function closeDetail(){ document.getElementById("sheet").classList.remove("on"); }
+function closeDetail(){ $("#sheet").classList.remove("on"); }
+
+init();
 </script>
 </body>
 </html>
