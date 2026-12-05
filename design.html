@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Iraq Box — معاينة تصميم التطبيق</title>
+<link rel="icon" href="icon.jpg">
+<link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -16,7 +18,8 @@ body{margin:0; background:#101410; font-family:'Cairo',system-ui,Tahoma,sans-ser
 .phone{width:100%; max-width:430px; min-height:100dvh; background:radial-gradient(700px 380px at 85% -5%, rgba(0,200,83,.14), transparent 60%), var(--bg); position:relative; display:flex; flex-direction:column; box-shadow:0 0 60px rgba(0,0,0,.6)}
 @media(min-width:480px){ .phone{min-height:92dvh; margin:4dvh 0; border-radius:34px; border:1px solid var(--line); overflow:hidden} }
 .appbar{position:sticky; top:0; z-index:30; display:flex; align-items:center; gap:10px; padding:14px 16px 10px; background:linear-gradient(180deg, rgba(6,8,7,.97), rgba(6,8,7,.82)); backdrop-filter:blur(12px)}
-.appbar .mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--acc),#046a38);display:grid;place-items:center;font-size:17px}
+.appbar .mark{width:36px;height:36px;border-radius:10px;overflow:hidden;flex:0 0 auto}
+.appbar .mark img{width:100%;height:100%;object-fit:cover;display:block}
 .appbar .name{font-weight:900; font-size:19px} .appbar .name b{color:var(--acc)}
 .appbar .demo{margin-inline-start:auto; font-size:10.5px; font-weight:800; color:#ffd76a; background:rgba(245,197,24,.13); border:1px solid rgba(245,197,24,.4); padding:4px 10px; border-radius:99px}
 .appbar .sic{font-size:19px; opacity:.85}
@@ -89,7 +92,7 @@ main{flex:1; overflow-y:auto; padding-bottom:86px}
 <div class="phone" id="phone">
 
   <div class="appbar">
-    <span class="mark">📺</span>
+    <span class="mark"><img src="icon.jpg" alt="Iraq Box"></span>
     <span class="name">Iraq <b>Box</b></span>
     <span class="demo">معاينة تصميم</span>
     <span class="sic">🔍</span>
