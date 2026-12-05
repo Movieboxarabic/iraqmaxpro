@@ -12,47 +12,70 @@
   .topbar { display:flex; align-items:center; gap:14px; }
   .logo { display:flex; align-items:center; gap:10px; font-weight:800; font-size:clamp(14px,2.4vw,26px); }
   .logo img { width:clamp(30px,4.5vw,52px); height:clamp(30px,4.5vw,52px); border-radius:22%; }
-  .pill { margin-inline-start:auto; display:flex; align-items:center; gap:16px; background:linear-gradient(90deg,#3b1470,#6d28d9); border:1px solid #a855f7; padding:.5em 1.2em; border-radius:999px; font-size:clamp(10px,1.5vw,17px); }
+  .pill { margin-inline-start:auto; display:flex; align-items:center; gap:16px; background:linear-gradient(90deg,#3b1470,#6d28d9); border:1px solid #a855f7; padding:.5em 1.2em; border-radius:999px; font-size:clamp(10px,1.5vw,17px); white-space:nowrap; }
   .pill .vpn { background:#22c55e; color:#04150a; font-weight:800; border-radius:999px; padding:.05em .7em; }
-  .clock { text-align:left; font-size:clamp(12px,2vw,22px); line-height:1.25; }
+  .clock { text-align:left; font-size:clamp(12px,2vw,22px); line-height:1.25; min-width:7em; }
   .clock small { display:block; color:#a79fc4; font-size:.62em; }
-  .grid { flex:1; display:grid; grid-template-columns:1.15fr 1fr 1fr; grid-template-rows:1fr 1fr .62fr; gap:2%; margin-top:2.5%; }
+  .grid { flex:1; display:grid; grid-template-columns:1.15fr 1fr 1fr; grid-template-rows:1fr 1fr; gap:2%; margin-top:2.5%; }
   .tile { background:linear-gradient(160deg,#1d1133,#120a24); border:2px solid #342454; border-radius:18px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.35em; cursor:pointer; transition:transform .12s, border-color .12s, background .12s; text-align:center; padding:4%; }
   .tile .g { font-size:clamp(22px,4.6vw,54px); color:#a855f7; }
   .tile .a { font-size:clamp(15px,2.6vw,30px); font-weight:800; }
   .tile .e { font-size:clamp(9px,1.3vw,15px); color:#a79fc4; }
   .tile.big { grid-row:span 2; }
-  .tile.small .g { font-size:clamp(16px,2.6vw,30px); }
-  .tile.small .a { font-size:clamp(12px,1.9vw,21px); }
   .tile.focus { border-color:#a855f7; background:linear-gradient(160deg,#3a1e69,#1d1133); transform:scale(1.03); box-shadow:0 0 34px rgba(168,85,247,.45); }
   .hint { text-align:center; color:#a79fc4; font-size:clamp(10px,1.4vw,15px); margin-top:1.6%; }
+  #bye { position:fixed; inset:0; background:#000; color:#a79fc4; display:none; align-items:center; justify-content:center; font-size:22px; z-index:50; }
 </style>
 </head>
 <body>
 <div class="tv">
   <div class="topbar">
     <div class="logo"><img src="icon.jpg" alt=""> Iraq Box TV</div>
-    <div class="pill"><span class="vpn">✓ VPN</span><span>⏱ Expiry: 180 days left</span><span>☀ 15°C</span></div>
-    <div class="clock">٠٤:٤٨ م<small>٢٠٢٦/١٢/٠٥</small></div>
+    <div class="pill"><span class="vpn">✓ VPN</span><span>⏱ Expiry: 8790 days left</span><span id="wx">☀ —°C</span></div>
+    <div class="clock"><span id="clk">--:--</span><small id="dte"></small></div>
   </div>
   <div class="grid" id="grid">
     <div class="tile big focus" tabindex="0"><div class="g">▶</div><div class="a">بث مباشر</div><div class="e">Watch live channels</div></div>
     <div class="tile" tabindex="0"><div class="g">▦</div><div class="a">أفلام</div><div class="e">Browse all movies</div></div>
     <div class="tile" tabindex="0"><div class="g">▤</div><div class="a">مسلسلات</div><div class="e">Browse all series</div></div>
-    <div class="tile small" tabindex="0"><div class="g">⚙</div><div class="a">الإعدادات</div></div>
-    <div class="tile small" tabindex="0"><div class="g">☰</div><div class="a">قوائم التشغيل</div></div>
-    <div class="tile small" tabindex="0"><div class="g">↻</div><div class="a">إعادة تحميل</div></div>
-    <div class="tile small" tabindex="0"><div class="g">⏻</div><div class="a">خروج</div></div>
+    <div class="tile" tabindex="0" id="tReload"><div class="g">↻</div><div class="a">إعادة تحميل</div><div class="e">Reload</div></div>
+    <div class="tile" tabindex="0" id="tExit"><div class="g">⏻</div><div class="a">خروج</div><div class="e">Exit</div></div>
   </div>
-  <div class="hint">معاينة تصميم تطبيق الشاشات — التنقّل بالريموت (الأسهم + OK) شغال بالتطبيق الفعلي</div>
+  <div class="hint">معاينة تصميم تطبيق الشاشات — التنقّل بالريموت (الأسهم + OK) شغال بالتطبيق الفعلي، والساعة والطقس حقيقيين</div>
 </div>
+<div id="bye">تم الخروج من التطبيق 👋</div>
 <script>
   const tiles = [...document.querySelectorAll('.tile')];
-  tiles.forEach(t => {
-    t.addEventListener('mouseenter', () => setF(t));
-    t.addEventListener('click', () => setF(t));
-  });
   function setF(t){ tiles.forEach(x=>x.classList.remove('focus')); t.classList.add('focus'); }
+  tiles.forEach(t => { t.addEventListener('mouseenter', () => setF(t)); t.addEventListener('click', () => setF(t)); });
+  document.getElementById('tReload').addEventListener('click', () => location.reload());
+  document.getElementById('tExit').addEventListener('click', () => { document.getElementById('bye').style.display='flex'; });
+
+  // real clock + date (device time, Baghdad)
+  function tick(){
+    const now = new Date();
+    document.getElementById('clk').textContent = now.toLocaleTimeString('ar-IQ', {hour:'2-digit', minute:'2-digit'});
+    document.getElementById('dte').textContent = now.toLocaleDateString('ar-IQ', {weekday:'long', year:'numeric', month:'2-digit', day:'2-digit'});
+  }
+  tick(); setInterval(tick, 15000);
+
+  // real weather — Sinjar via Open-Meteo (no key)
+  function wxIcon(code){
+    if (code === 0) return '☀';
+    if (code <= 2) return '⛅';
+    if (code === 3) return '☁';
+    if (code === 45 || code === 48) return '🌫';
+    if (code >= 71 && code <= 77) return '❄';
+    if (code >= 95) return '⛈';
+    return '🌧';
+  }
+  fetch('https://api.open-meteo.com/v1/forecast?latitude=36.32&longitude=41.86&current=temperature_2m,weather_code&timezone=Asia%2FBaghdad')
+    .then(r => r.json())
+    .then(j => {
+      const t = Math.round(j.current.temperature_2m);
+      document.getElementById('wx').textContent = wxIcon(j.current.weather_code) + ' ' + t + '°C';
+    })
+    .catch(() => { document.getElementById('wx').textContent = '☀ —°C'; });
 </script>
 </body>
 </html>
