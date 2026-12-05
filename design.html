@@ -279,5 +279,34 @@ function closeDetail(){ $("#sheet").classList.remove("on"); }
 
 init();
 </script>
+<style>
+  #tgPop { position:fixed; inset:0; background:rgba(3,2,8,.78); backdrop-filter:blur(6px); display:flex; align-items:center; justify-content:center; z-index:99; opacity:0; pointer-events:none; transition:opacity .3s; }
+  #tgPop.on { opacity:1; pointer-events:auto; }
+  #tgPop .border { background:linear-gradient(140deg,#37b7f5,#a855f7,#ec4899); border-radius:30px; padding:2px; width:min(88vw,380px); transform:translateY(14px) scale(.96); transition:transform .3s; }
+  #tgPop.on .border { transform:none; }
+  #tgPop .card { background:linear-gradient(180deg,#18102c,#0d091a); border-radius:28px; padding:30px 26px 20px; text-align:center; }
+  #tgPop .badge { width:78px; height:78px; margin:0 auto; border-radius:50%; background:linear-gradient(140deg,#37b7f5,#229ed9); display:flex; align-items:center; justify-content:center; font-size:38px; color:#fff; box-shadow:0 12px 32px rgba(42,171,238,.5); }
+  #tgPop h2 { color:#fff; font-size:21px; margin:18px 0 8px; }
+  #tgPop p { color:#b2a8cd; font-size:14.5px; line-height:1.7; }
+  #tgPop .lnk { display:inline-block; margin-top:14px; background:#1e293b; color:#60c8fa; border-radius:999px; padding:6px 16px; font-size:13.5px; direction:ltr; }
+  #tgPop .join { display:block; width:100%; margin-top:24px; border:0; cursor:pointer; height:54px; border-radius:16px; background:linear-gradient(90deg,#37b7f5,#228bd9); color:#fff; font-size:16.5px; font-weight:800; box-shadow:0 10px 24px rgba(42,171,238,.35); }
+  #tgPop .skip { display:block; width:100%; margin-top:6px; border:0; cursor:pointer; height:46px; background:transparent; color:#a096be; font-size:15px; }
+</style>
+<div id="tgPop">
+  <div class="border"><div class="card">
+    <div class="badge">✈</div>
+    <h2>قناتنا الرسمية على تيليجرام</h2>
+    <p>انضم إلى قناة Iraq Box الرسمية وخليك أول واحد يوصله جديد الأفلام والمسلسلات والقنوات 🔔</p>
+    <span class="lnk">t.me/iraqbox0</span>
+    <button class="join" id="tgJoin">✈&nbsp; انضمام إلى القناة</button>
+    <button class="skip" id="tgSkip">تخطي</button>
+  </div></div>
+</div>
+<script>
+  const tgPop = document.getElementById('tgPop');
+  setTimeout(()=> tgPop.classList.add('on'), 600);
+  document.getElementById('tgJoin').onclick = () => { window.open('https://t.me/iraqbox0','_blank'); tgPop.classList.remove('on'); };
+  document.getElementById('tgSkip').onclick = () => tgPop.classList.remove('on');
+</script>
 </body>
 </html>
