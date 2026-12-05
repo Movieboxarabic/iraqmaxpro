@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Iraq Box — معاينة تصميم التطبيق</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#060807; --card:#101511; --card2:#151c17; --line:rgba(255,255,255,.08);
+  --txt:#f2f7f3; --mut:#9db3a4; --acc:#00c853; --acc2:#00a651; --red:#ce1126; --gold:#f5c518;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+body{margin:0; background:#101410; font-family:'Cairo',system-ui,Tahoma,sans-serif; color:var(--txt); display:flex; justify-content:center}
+.phone{width:100%; max-width:430px; min-height:100dvh; background:radial-gradient(700px 380px at 85% -5%, rgba(0,200,83,.14), transparent 60%), var(--bg); position:relative; display:flex; flex-direction:column; box-shadow:0 0 60px rgba(0,0,0,.6)}
+@media(min-width:480px){ .phone{min-height:92dvh; margin:4dvh 0; border-radius:34px; border:1px solid var(--line); overflow:hidden} }
+.appbar{position:sticky; top:0; z-index:30; display:flex; align-items:center; gap:10px; padding:14px 16px 10px; background:linear-gradient(180deg, rgba(6,8,7,.97), rgba(6,8,7,.82)); backdrop-filter:blur(12px)}
+.appbar .mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--acc),#046a38);display:grid;place-items:center;font-size:17px}
+.appbar .name{font-weight:900; font-size:19px} .appbar .name b{color:var(--acc)} .appbar .name span{color:var(--red)}
+.appbar .demo{margin-inline-start:auto; font-size:10.5px; font-weight:800; color:#ffd76a; background:rgba(245,197,24,.13); border:1px solid rgba(245,197,24,.4); padding:4px 10px; border-radius:99px}
+.appbar .sic{font-size:19px; opacity:.85}
+main{flex:1; overflow-y:auto; padding-bottom:86px}
+.view{display:none} .view.on{display:block}
+/* hero */
+.hero{position:relative; height:300px; margin:6px 14px 4px; border-radius:20px; overflow:hidden; background:linear-gradient(140deg,#0d3b22,#07130b 60%); border:1px solid var(--line)}
+.hero .grad{position:absolute; inset:0; background:linear-gradient(180deg, transparent 30%, rgba(0,0,0,.88)), linear-gradient(15deg, rgba(0,200,83,.25), transparent 55%)}
+.hero .big{position:absolute; inset:0; display:grid; place-items:center; font-size:120px; opacity:.16}
+.hero .info{position:absolute; bottom:0; inset-inline:0; padding:16px}
+.hero .tag{display:inline-block; background:var(--red); color:#fff; font-size:11px; font-weight:800; padding:3px 10px; border-radius:99px; margin-bottom:8px}
+.hero h2{margin:0 0 5px; font-size:24px; font-weight:900}
+.hero .meta{color:#cfe6d6; font-size:12.5px; margin-bottom:12px}
+.btn{display:inline-flex; align-items:center; gap:7px; border:0; border-radius:99px; font-family:inherit; font-weight:800; font-size:14px; padding:10px 20px; cursor:pointer}
+.btn.play{background:var(--acc); color:#02130a}
+.btn.ghost{background:rgba(255,255,255,.14); color:#fff; margin-inline-start:8px}
+.dots{position:absolute; bottom:14px; inset-inline-end:16px; display:flex; gap:5px}
+.dots i{width:7px;height:7px;border-radius:99px;background:rgba(255,255,255,.35)} .dots i.on{width:20px;background:var(--acc)}
+/* rails */
+.rail{margin-top:20px}
+.rail h3{margin:0 16px 10px; font-size:17px; font-weight:900; display:flex; justify-content:space-between; align-items:center}
+.rail h3 small{color:var(--acc); font-size:12px; font-weight:700}
+.row{display:flex; gap:11px; overflow-x:auto; padding:2px 16px 8px; scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+.pcard{flex:0 0 118px; cursor:pointer}
+.pcard .poster{height:172px; border-radius:13px; border:1px solid var(--line); display:grid; place-items:center; font-size:44px; position:relative; overflow:hidden}
+.pcard .poster .rt{position:absolute; top:7px; inset-inline-start:7px; background:rgba(0,0,0,.65); color:var(--gold); font-size:11px; font-weight:800; padding:2px 8px; border-radius:99px}
+.pcard .t{font-size:12.5px; font-weight:700; margin-top:7px; line-height:1.5; display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden}
+.pcard .y{font-size:11px; color:var(--mut)}
+.g1{background:linear-gradient(150deg,#123f27,#0a1f13)} .g2{background:linear-gradient(150deg,#3d0d16,#1c0710)}
+.g3{background:linear-gradient(150deg,#0d2a4a,#081426)} .g4{background:linear-gradient(150deg,#3a2c07,#1d1503)}
+.g5{background:linear-gradient(150deg,#2c1150,#150826)} .g6{background:linear-gradient(150deg,#0f3d3d,#082020)}
+/* chips + grids */
+.chips{display:flex; gap:8px; overflow-x:auto; padding:14px 16px 4px; scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto; border:1px solid var(--line); background:rgba(255,255,255,.05); color:var(--mut); padding:8px 16px; border-radius:99px; font-family:inherit; font-size:13.5px; font-weight:700; cursor:pointer}
+.chip.on{background:var(--acc); color:#02130a; border-color:transparent}
+.pgrid{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; padding:14px 16px}
+.pgrid .pcard .poster{height:158px}
+.srch{margin:14px 16px 0; background:rgba(255,255,255,.06); border:1px solid var(--line); border-radius:99px; padding:11px 18px; color:#fff; font-family:inherit; font-size:14px; width:calc(100% - 32px); outline:none}
+/* live */
+.lgrid{display:grid; grid-template-columns:repeat(3,1fr); gap:11px; padding:14px 16px}
+.chc{background:linear-gradient(170deg,var(--card2),var(--card)); border:1px solid var(--line); border-radius:14px; padding:15px 6px 11px; text-align:center; cursor:pointer}
+.chc .lg{width:50px;height:50px;margin:0 auto 8px;display:grid;place-items:center;font-size:25px;background:rgba(255,255,255,.06);border-radius:11px}
+.chc .n{font-size:11.5px; font-weight:700; line-height:1.5}
+.chc .lv{font-size:9.5px; color:#ff8089; font-weight:800; margin-top:2px}
+/* bottom nav */
+.tabbar{position:absolute; bottom:0; inset-inline:0; z-index:30; display:flex; background:rgba(7,10,8,.97); border-top:1px solid var(--line); padding:8px 6px calc(10px + env(safe-area-inset-bottom)); backdrop-filter:blur(14px)}
+.tabbar button{flex:1; background:none; border:0; color:var(--mut); font-family:inherit; font-size:11.5px; font-weight:700; display:flex; flex-direction:column; align-items:center; gap:3px; cursor:pointer; padding:4px 0}
+.tabbar button .ic{font-size:21px}
+.tabbar button.on{color:var(--acc)}
+/* detail */
+.sheet{position:absolute; inset:0; z-index:40; background:var(--bg); overflow-y:auto; display:none}
+.sheet.on{display:block}
+.sheet .back{position:absolute; top:14px; inset-inline-start:14px; z-index:5; background:rgba(0,0,0,.55); color:#fff; border:1px solid var(--line); width:38px; height:38px; border-radius:50%; font-size:16px; cursor:pointer}
+.sheet .bd{height:250px; position:relative; display:grid; place-items:center; font-size:110px}
+.sheet .bd::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, transparent 35%, var(--bg))}
+.sheet .body{padding:0 18px 90px; margin-top:-34px; position:relative}
+.sheet h2{margin:0 0 6px; font-size:23px; font-weight:900}
+.sheet .meta{color:var(--mut); font-size:13px; margin-bottom:12px}
+.sheet .desc{color:#d7e4da; font-size:14px; line-height:2; margin-bottom:18px}
+.sheet h4{margin:20px 0 10px; font-size:16px; font-weight:900}
+.eps{display:grid; grid-template-columns:repeat(5,1fr); gap:9px}
+.eps button{background:var(--card2); border:1px solid var(--line); color:#fff; border-radius:11px; padding:11px 0; font-family:inherit; font-weight:800; font-size:13.5px; cursor:pointer}
+.eps button.on{background:var(--acc); color:#02130a}
+.srvs{display:flex; gap:8px; flex-wrap:wrap}
+.wbtn{width:100%; margin-top:18px; padding:14px; font-size:16px; justify-content:center}
+#toast{position:absolute; bottom:96px; inset-inline:0; margin:0 auto; width:max-content; max-width:90%; background:#10160f; border:1px solid var(--line); color:#fff; padding:10px 18px; border-radius:99px; font-size:13px; font-weight:700; opacity:0; pointer-events:none; transition:.3s; z-index:99}
+#toast.show{opacity:1}
+.note{margin:16px; background:rgba(245,197,24,.08); border:1px solid rgba(245,197,24,.3); color:#ffe9a8; border-radius:13px; padding:12px 15px; font-size:12.5px; line-height:1.9}
+</style>
+</head>
+<body>
+<div class="phone" id="phone">
+
+  <div class="appbar">
+    <span class="mark">📺</span>
+    <span class="name">Iraq <b>Box</b></span>
+    <span class="demo">معاينة تصميم</span>
+    <span class="sic">🔍</span>
+  </div>
+
+  <main id="mainScroll">
+    <!-- HOME -->
+    <section class="view on" id="v-home">
+      <div class="hero">
+        <div class="big">🎬</div><div class="grad"></div>
+        <div class="info">
+          <span class="tag">🔥 الأكثر مشاهدة</span>
+          <h2 id="heroTitle">اسم فيلم مميز</h2>
+          <div class="meta">⭐ 8.7 &nbsp;•&nbsp; 2025 &nbsp;•&nbsp; أكشن / إثارة &nbsp;•&nbsp; ساعتان و10 دقائق</div>
+          <button class="btn play" onclick="demo()">▶ شاهد الآن</button>
+          <button class="btn ghost" onclick="openDetail('فيلم')">ⓘ التفاصيل</button>
+        </div>
+        <div class="dots"><i class="on"></i><i></i><i></i><i></i></div>
+      </div>
+
+      <div class="rail"><h3>🎬 أفلام رائجة <small onclick="go('movies')">عرض الكل ‹</small></h3><div class="row" id="railMovies"></div></div>
+      <div class="rail"><h3>📺 مسلسلات رائجة <small onclick="go('series')">عرض الكل ‹</small></h3><div class="row" id="railSeries"></div></div>
+      <div class="rail"><h3>📡 باقات القنوات <small onclick="go('live')">كل القنوات ‹</small></h3><div class="row" id="railLive"></div></div>
+      <div class="note">هذه معاينة تصميم فقط — الأسماء والبوسترات أمثلة شكلية حتى تشوف الشكل النهائي. المحتوى الحقيقي (أفلام ومسلسلات وقنوات) ينضاف من المصادر اللي راح تطيني إياها.</div>
+    </section>
+
+    <!-- MOVIES -->
+    <section class="view" id="v-movies">
+      <div class="chips" id="movieChips"></div>
+      <div class="pgrid" id="movieGrid"></div>
+    </section>
+
+    <!-- SERIES -->
+    <section class="view" id="v-series">
+      <div class="chips" id="seriesChips"></div>
+      <div class="pgrid" id="seriesGrid"></div>
+    </section>
+
+    <!-- LIVE -->
+    <section class="view" id="v-live">
+      <input class="srch" placeholder="🔍 ابحث عن قناة...">
+      <div class="chips" id="liveChips"></div>
+      <div class="lgrid" id="liveGrid"></div>
+    </section>
+  </main>
+
+  <!-- DETAIL SHEET -->
+  <div class="sheet" id="sheet">
+    <button class="back" onclick="closeDetail()">›</button>
+    <div class="bd g1" id="sheetBg">🎬</div>
+    <div class="body">
+      <h2 id="sheetTitle">اسم العمل</h2>
+      <div class="meta">⭐ 8.5 &nbsp;•&nbsp; 2025 &nbsp;•&nbsp; <span id="sheetKind">فيلم</span> &nbsp;•&nbsp; دراما</div>
+      <div class="desc">هنا تنكتب قصة العمل بشكل مختصر وجذاب — هذا النص مثال شكلي حتى تشوف شون راح تظهر صفحة التفاصيل بالتطبيق الحقيقي.</div>
+      <div id="epsBox">
+        <h4>الحلقات — الموسم 1</h4>
+        <div class="eps" id="epsGrid"></div>
+      </div>
+      <h4>سيرفرات المشاهدة</h4>
+      <div class="srvs">
+        <button class="chip on">سيرفر 1 • HD</button>
+        <button class="chip">سيرفر 2 • HD</button>
+        <button class="chip">سيرفر 3 • FHD</button>
+      </div>
+      <button class="btn play wbtn" onclick="demo()">▶ تشغيل الآن</button>
+    </div>
+  </div>
+
+  <nav class="tabbar" id="tabbar">
+    <button data-v="home" class="on"><span class="ic">🏠</span>الرئيسية</button>
+    <button data-v="movies"><span class="ic">🎬</span>أفلام</button>
+    <button data-v="series"><span class="ic">📺</span>مسلسلات</button>
+    <button data-v="live"><span class="ic">📡</span>مباشر</button>
+  </nav>
+
+  <div id="toast"></div>
+</div>
+
+<script>
+"use strict";
+function toast(m){ const t=document.getElementById("toast"); t.textContent=m; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),2200); }
+function demo(){ toast("معاينة تصميم — التشغيل يشتغل بالتطبيق الحقيقي"); }
+const GENRES=["الكل","أكشن","دراما","كوميديا","رعب","خيال علمي","جريمة","رومانسي","مغامرات","أنمي"];
+const SAMPLE_M=[["فيلم أكشن","2025","8.7","🎬","g1"],["فيلم إثارة","2024","8.2","💥","g2"],["فيلم دراما","2025","9.0","🎭","g3"],["فيلم رعب","2024","7.8","👻","g4"],["فيلم مغامرات","2025","8.4","🧭","g5"],["فيلم جريمة","2023","8.9","🕵️","g6"],["فيلم كوميديا","2025","7.9","😂","g4"],["فيلم خيال علمي","2024","8.6","🚀","g3"],["فيلم حرب","2025","9.1","⚔️","g2"]];
+const SAMPLE_S=[["مسلسل دراما","2025","9.2","📺","g3"],["مسلسل أكشن","2024","8.8","🔥","g1"],["مسلسل جريمة","2025","9.0","🔍","g6"],["مسلسل تاريخي","2024","9.3","🏰","g4"],["مسلسل رعب","2025","8.1","🌙","g2"],["مسلسل كوميديا","2024","8.0","🎉","g5"],["مسلسل تشويق","2025","8.9","⏳","g2"],["مسلسل خيال","2024","8.7","🐉","g5"],["مسلسل اجتماعي","2025","8.5","👨‍👩‍👧","g3"]];
+const SAMPLE_C=[["قناة عراقية","🇮🇶"],["قناة رياضية","⚽"],["قناة أخبار","📰"],["قناة أفلام","🎬"],["قناة أطفال","🧸"],["قناة مسلسلات","📺"],["قناة دينية","🕌"],["قناة وثائقية","🌍"],["قناة منوعات","🎵"]];
+const PACKS=[["باقة رياضية","⚽","g1"],["باقة عراقية","🇮🇶","g2"],["باقة أفلام","🎬","g3"],["باقة أخبار","📰","g4"],["باقة أطفال","🧸","g5"],["باقة عامة","📡","g6"]];
+
+function pcard(item, kind){
+  return `<div class="pcard" onclick="openDetail('${kind}')">
+    <div class="poster ${item[4]}">${item[3]}<span class="rt">⭐ ${item[2]}</span></div>
+    <div class="t">${item[0]}</div><div class="y">${item[1]}</div></div>`;
+}
+document.getElementById("railMovies").innerHTML = SAMPLE_M.map(x=>pcard(x,"فيلم")).join("");
+document.getElementById("railSeries").innerHTML = SAMPLE_S.map(x=>pcard(x,"مسلسل")).join("");
+document.getElementById("movieGrid").innerHTML = SAMPLE_M.concat(SAMPLE_M.slice(0,3)).map(x=>pcard(x,"فيلم")).join("");
+document.getElementById("seriesGrid").innerHTML = SAMPLE_S.concat(SAMPLE_S.slice(0,3)).map(x=>pcard(x,"مسلسل")).join("");
+document.getElementById("railLive").innerHTML = PACKS.map(p=>`<div class="pcard" onclick="go('live')"><div class="poster ${p[2]}">${p[1]}</div><div class="t">${p[0]}</div><div class="y">بث مباشر</div></div>`).join("");
+document.getElementById("liveGrid").innerHTML = SAMPLE_C.concat(SAMPLE_C).map(c=>`<div class="chc" onclick="demo()"><div class="lg">${c[1]}</div><div class="n">${c[0]}</div><div class="lv">● LIVE</div></div>`).join("");
+function chips(el, list){ document.getElementById(el).innerHTML = list.map((g,i)=>`<button class="chip ${i===0?"on":""}">${g}</button>`).join(""); }
+chips("movieChips", GENRES); chips("seriesChips", GENRES);
+chips("liveChips", ["الكل","عراقية","رياضية","أخبار","أفلام","أطفال","دينية","وثائقية"]);
+document.querySelectorAll(".chips").forEach(row=>{
+  row.addEventListener("click", e=>{
+    if(e.target.classList.contains("chip")){
+      row.querySelectorAll(".chip").forEach(c=>c.classList.remove("on"));
+      e.target.classList.add("on");
+    }
+  });
+});
+function go(v){
+  document.querySelectorAll(".view").forEach(x=>x.classList.remove("on"));
+  document.getElementById("v-"+v).classList.add("on");
+  document.querySelectorAll("#tabbar button").forEach(b=>b.classList.toggle("on", b.dataset.v===v));
+  document.getElementById("mainScroll").scrollTop = 0;
+}
+document.querySelectorAll("#tabbar button").forEach(b=> b.onclick=()=>go(b.dataset.v));
+function openDetail(kind){
+  document.getElementById("sheetKind").textContent = kind;
+  document.getElementById("sheetTitle").textContent = kind==="فيلم" ? "اسم الفيلم" : "اسم المسلسل";
+  document.getElementById("sheetBg").textContent = kind==="فيلم" ? "🎬" : "📺";
+  document.getElementById("epsBox").style.display = kind==="مسلسل" ? "block" : "none";
+  document.getElementById("epsGrid").innerHTML = Array.from({length:10},(_,i)=>`<button class="${i===0?"on":""}">${i+1}</button>`).join("");
+  document.getElementById("sheet").classList.add("on");
+}
+function closeDetail(){ document.getElementById("sheet").classList.remove("on"); }
+</script>
+</body>
+</html>
